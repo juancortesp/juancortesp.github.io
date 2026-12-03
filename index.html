@@ -240,113 +240,37 @@ details.more[open] summary::after{transform:rotate(180deg)}
 .proj .vis.cover img{width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .4s ease}
 .proj .vis.cover:hover img{transform:scale(1.03)}
 
-/* ===== proyectos anchos (imagen izq, texto der) ===== */
-.pgrid2 {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-}
-.pc {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  overflow: hidden;
-  transition: .15s;
-}
-.pc:hover {
-  box-shadow: var(--shadow);
-  border-color: #d8ccfb;
-}
-.pc .media {
-  position: relative;
-  aspect-ratio: auto;
-  min-height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-.pc .media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .4s;
-}
-.pc:hover .media img {
-  transform: scale(1.03);
-}
-/* Arreglo para que VERSUS y WINNDER se vean centrados y grandes */
-.pc .media .wordmark {
-  font-weight: 900;
-  font-size: clamp(34px, 5vw, 52px);
-  letter-spacing: -2px;
-  color: #fff;
-  text-align: center;
-}
-.pc .pb {
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  justify-content: center;
-}
-.pc h3 {
-  font-size: 21px;
-  line-height: 1.25;
-  letter-spacing: -.5px;
-  margin: 0;
-}
-.pc .sum {
-  font-size: 15px;
-  color: var(--muted);
-  line-height: 1.5;
-  margin: 0;
-}
-.pc .mets {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
-  gap: 8px;
-  margin-top: 4px;
-  margin-bottom: 4px;
-}
-.pc .met {
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  background: var(--bg2);
-  border-radius: 12px;
-}
-.pc .met .n {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -.5px;
-  color: var(--accent);
-  white-space: nowrap;
-}
-.pc .met .n.up {
-  color: #0f7a43;
-}
-.pc .met .l {
-  font-size: 12px;
-  color: var(--soft);
-  line-height: 1.3;
-}
-.pc .links {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 6px;
-}
-@media (max-width: 860px) {
-  .pc {
-    grid-template-columns: 1fr;
-  }
-  .pc .media {
-    aspect-ratio: 16/9;
-    min-height: auto;
-  }
-}
+/* ===== proyectos escalables ===== */
+.pgrid2{display:grid;grid-template-columns:1fr;gap:20px}
+/* una fila por proyecto: imagen a la izquierda, texto a la derecha */
+.pgrid2 .pc{display:grid;grid-template-columns:1.05fr 1fr}
+.pgrid2 .pc .media{aspect-ratio:auto;min-height:100%}
+.pgrid2 .pc .media img{object-fit:contain}
+.pc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.15s}
+.pc:hover{box-shadow:var(--shadow);border-color:#d8ccfb}
+.pc .media{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden;text-decoration:none}
+.pc .media img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.pc:hover .media img{transform:scale(1.03)}
+.pc .media .wordmark{font-weight:900;font-size:clamp(34px,5vw,52px);letter-spacing:-2px;color:#fff}
+.pc .pb{padding:24px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pc .tagrow{display:flex;gap:8px;flex-wrap:wrap}
+.pc h3{font-size:21px;letter-spacing:-.5px;line-height:1.25}
+.pc .sum{font-size:15px;color:var(--muted)}
+.pc .mets{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:8px}
+.pc .met{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:10px 12px}
+.pc .met .n{font-size:20px;font-weight:800;letter-spacing:-.5px;color:var(--accent);white-space:nowrap}
+.pc .met .n.up{color:#0f7a43}
+.pc .met .l{font-size:12px;color:var(--soft);line-height:1.3}
+.pc .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.pc.feat{grid-column:1/-1;display:grid;grid-template-columns:1.05fr 1fr}
+.pc.feat .media{aspect-ratio:auto;min-height:100%}
+.pc.feat .media img{object-fit:contain}
+.pc.feat h3{font-size:27px}
+.pmore{text-align:center;margin-top:22px}
+.pmore button[hidden]{display:none}
+#brands{margin-top:22px}
+@media (max-width:860px){.pgrid2{grid-template-columns:1fr}.pgrid2 .pc,.pc.feat{grid-template-columns:1fr}.pgrid2 .pc .media,.pc.feat .media{aspect-ratio:16/9}}
+
 /* posts */
 .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .post{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-decoration:none;color:var(--text);transition:.15s}
@@ -582,8 +506,41 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <section class="s" id="proyectos">
   <div class="wrap">
     <div class="head reveal"><span class="kicker">Proyectos</span><h2>Proyectos de análisis de datos</h2><p>Análisis de datos de principio a fin y casos reales de performance marketing con resultados medidos.</p></div>
-    <div class="ftabs" role="group" aria-label="Filtrar proyectos" id="ftabs"><button type="button" aria-pressed="true" data-f="Todos">Todos<span class="c">5</span></button><button type="button" aria-pressed="false" data-f="Análisis de datos">Análisis de datos<span class="c">2</span></button><button type="button" aria-pressed="false" data-f="Performance marketing">Performance marketing<span class="c">2</span></button></div>
-    <div class="pgrid2" id="pgrid" aria-live="polite"></div>
+    <div class="ftabs" role="group" aria-label="Filtrar proyectos" id="ftabs"><button type="button" aria-pressed="true" data-f="Todos">Todos<span class="c">4</span></button><button type="button" aria-pressed="false" data-f="Análisis de datos">Análisis de datos<span class="c">2</span></button><button type="button" aria-pressed="false" data-f="Performance marketing">Performance marketing<span class="c">2</span></button></div>
+    <div class="pgrid2" id="pgrid" aria-live="polite"><article class="pc feat"><a class="media" href="proyectos/madrid/" style="background:#e5294f"><img src="assets/madrid-portada.webp" alt="Portada del dashboard de Power BI del proyecto de Madrid" loading="lazy"></a><div class="pb">
+    <div class="tagrow"><span class="badge ok">Análisis de datos</span><span class="badge">Proyecto final · NEOLAND</span></div>
+    <h3>¿Encarecen los pisos turísticos el alquiler en Madrid?</h3><p class="sum">100 barrios, 5 fuentes y un dashboard de Power BI. El efecto de los pisos turísticos es significativo pero pequeño (como mucho ~31 €/mes); lo que más pesa es la ubicación y la renta.</p>
+    <div class="mets"><div class="met"><div class="n ">100</div><div class="l">barrios analizados</div></div><div class="met"><div class="n ">R² 0,70</div><div class="l">variación del precio explicada</div></div><div class="met"><div class="n ">p = 0,033</div><div class="l">efecto Airbnb: significativo, pero pequeño</div></div></div>
+    
+    <div class="pills"><span class="pill">ETL · 5 fuentes</span><span class="pill">Web scraping</span><span class="pill">GeoPandas</span><span class="pill">Regresión OLS</span><span class="pill">K-means</span><span class="pill">Power BI · DAX</span></div>
+    <div class="links"><a class="btn primary" href="proyectos/madrid/">Ver case study →</a><a class="btn " href="https://github.com/juancortesp/presion-turistica-alquiler-madrid" target="_blank" rel="noopener">Código en GitHub ↗</a></div>
+  </div></article><article class="pc "><a class="media" href="proyectos/coches/" style="background:#0f8a74"><img src="assets/coches-portada.webp" alt="Portada del proyecto ¿Chollo o timo?: calculadora del precio justo de un coche de segunda mano" loading="lazy"></a><div class="pb">
+    <div class="tagrow"><span class="badge ok">Análisis de datos</span><span class="badge">Machine learning · App</span></div>
+    <h3>¿Chollo o timo? Calculadora del precio justo de un coche de segunda mano</h3><p class="sum">71.220 anuncios de AutoScout24 y un modelo CatBoost que estima el precio justo de un coche usado y dice si un anuncio es un chollo, un precio normal o caro. Publicada como app web.</p>
+    <div class="mets"><div class="met"><div class="n ">2.118 €</div><div class="l">error medio en coches nuevos para el modelo (8,5 %)</div></div><div class="met"><div class="n up">−33 %</div><div class="l">error frente a comparar con coches del mismo modelo y edad</div></div><div class="met"><div class="n ">R² 0,92</div><div class="l">variación del precio explicada</div></div></div>
+    
+    <div class="pills"><span class="pill">Web scraping</span><span class="pill">EDA</span><span class="pill">Random Forest</span><span class="pill">CatBoost</span><span class="pill">Streamlit</span></div>
+    <div class="links"><a class="btn primary" href="proyectos/coches/">Ver case study →</a><a class="btn " href="https://chollo-o-timo-coches.streamlit.app" target="_blank" rel="noopener">Probar la calculadora ↗</a><a class="btn " href="https://github.com/juancortesp/chollo-o-timo" target="_blank" rel="noopener">Código en GitHub ↗</a></div>
+  </div></article><article class="pc "><a class="media" href="proyectos/versus/" style="background:linear-gradient(135deg,#0b1f24,#0f766e)"><span class="wordmark">VERSUS</span></a><div class="pb">
+    <div class="tagrow"><span class="badge ">Performance marketing</span><span class="badge">Orenes Grupo · 2024 → 2025</span></div>
+    <h3>De fugas en el embudo a −37 % de coste por adquisición</h3><p class="sum">Apuestas deportivas y casino. Diagnóstico del embudo y de las palabras clave, landing dedicada y separación de la inversión por vertical.</p>
+    <div class="mets"><div class="met"><div class="n up">−37 %</div><div class="l">CPA</div></div><div class="met"><div class="n up">−29 %</div><div class="l">CPL</div></div><div class="met"><div class="n up">+14 %</div><div class="l">primeros depósitos</div></div><div class="met"><div class="n up">+9 %</div><div class="l">registros</div></div></div>
+    <details class="more"><summary>Ver el análisis</summary><div class="steps">
+      <div class="step"><b>Diagnóstico</b><ul><li>Concordancia amplia sin filtros: muchos clics irrelevantes en un sector con CPC alto.</li><li>La web destacaba «Iniciar sesión» y no guiaba al usuario nuevo hacia el registro.</li><li>Cuota de impresiones baja por presupuesto y por calidad del anuncio.</li></ul></div>
+      <div class="step"><b>Acciones</b><ul><li>Campañas reestructuradas con concordancia exacta y depuración de términos.</li><li>Landing dedicada a captación: mejor Quality Score y menor CPA.</li><li>Inversión separada por vertical (apuestas y casino) para medir y optimizar.</li></ul></div></div></details>
+    <div class="pills"><span class="pill">Análisis de embudo</span><span class="pill">A/B testing</span><span class="pill">Google Ads</span><span class="pill">KPIs</span></div>
+    
+  </div></article><article class="pc "><a class="media" href="proyectos/winnder/" style="background:linear-gradient(135deg,#111827,#4d7c0f)"><span class="wordmark">WINNDER</span></a><div class="pb">
+    <div class="tagrow"><span class="badge ">Performance marketing</span><span class="badge">Orenes Grupo · 2024 → 2025</span></div>
+    <h3>De ROAS negativo a break-even</h3><p class="sum">Plataforma de competiciones de videojuegos con CAC no rentable y búsquedas de marca perdidas («Winnder» → «winner»).</p>
+    <div class="mets"><div class="met"><div class="n up">+44 %</div><div class="l">registros</div></div><div class="met"><div class="n up">+23 %</div><div class="l">primeros depósitos</div></div><div class="met"><div class="n up">Break-even</div><div class="l">ROAS: de pérdidas a equilibrio</div></div></div>
+    <details class="more"><summary>Ver el análisis</summary><div class="steps">
+      <div class="step"><b>Diagnóstico</b><ul><li>Google corregía «Winnder» por «winner» y se perdían búsquedas de marca.</li><li>Campañas sin estructura de embudo ni test de creatividades.</li><li>Modelo de negocio nuevo en España, con CAC y crecimiento no rentables.</li></ul></div>
+      <div class="step"><b>Acciones</b><ul><li>Test de creatividades: UGC en lugar de imagen estática, detectando los ángulos que mejor funcionaban.</li><li>Activación de TikTok (paid y orgánico).</li><li>Campañas de marca en Performance Max para recuperar las búsquedas mal corregidas.</li></ul></div></div></details>
+    <div class="pills"><span class="pill">Test de creatividades</span><span class="pill">Análisis de búsquedas</span><span class="pill">ROAS · CAC</span><span class="pill">Performance Max</span></div>
+    
+  </div></article></div>
+    <div class="pmore"><button class="btn" id="pmore" type="button" hidden>Ver más proyectos</button></div>
     <div class="brands reveal" id="brands">
       <div><span class="kicker">Marcas y clientes</span></div>
       <div class="blist">
@@ -623,7 +580,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <section class="s alt" id="posts">
   <div class="wrap">
     <div class="head reveal"><span class="kicker">Posts</span><h2>Escribo sobre datos</h2><p>Lo que aprendo y practico, contado en LinkedIn.</p></div>
-    <div class="posts" id="postsGrid"></div>
+    <div class="posts" id="postsGrid">
+  <a class="post reveal feat" href="https://www.linkedin.com/feed/update/urn:li:activity:7526557275143139328/" target="_blank" rel="noopener">
+    <div class="meta"><span class="tag">Proyecto</span><span>nov 2026</span></div>
+    <h3>¿Sale más barato comprar coche en otra provincia?</h3><p>43 provincias y más de 71.000 anuncios: con el mismo coche, la provincia apenas cambia el precio. Donde hay diferencias es en el anuncio concreto, con vendedores que piden un 15-20 % de más.</p><span class="more">Leer en LinkedIn ↗</span>
+  </a>
+  <a class="post reveal " href="https://www.linkedin.com/feed/update/urn:li:activity:7525832852559601665/" target="_blank" rel="noopener">
+    <div class="meta"><span class="tag">Proyecto</span><span>nov 2026</span></div>
+    <h3>¿Chollo o timo? Una calculadora del precio justo de un coche</h3><p>99.381 anuncios de AutoScout24, 71.220 tras limpiar y un modelo que te dice si el precio de un coche de segunda mano es chollo, normal o caro, y por qué.</p><span class="more">Leer en LinkedIn ↗</span>
+  </a>
+  <a class="post reveal " href="https://es.linkedin.com/posts/juan-cortes-paredes_los-barrios-con-m%C3%A1s-pisos-tur%C3%ADsticos-tienen-activity-7518932341721927683-uBHv" target="_blank" rel="noopener">
+    <div class="meta"><span class="tag">Proyecto</span><span>oct 2026</span></div>
+    <h3>¿Los barrios con más pisos turísticos tienen alquileres más caros?</h3><p>100 barrios de Madrid, 4 fuentes cruzadas y una regresión que explica el 70 % de las diferencias de precio. La respuesta corta es sí, pero con matices.</p><span class="more">Leer en LinkedIn ↗</span>
+  </a>
+  <a class="post reveal " href="https://es.linkedin.com/posts/juan-cortes-paredes_sql-funciones-de-ventana-activity-7524021069800710144-oY0t" target="_blank" rel="noopener">
+    <div class="meta"><span class="tag">SQL</span><span>nov 2026</span></div>
+    <h3>Funciones de ventana: el total sin perder el detalle</h3><p>GROUP BY colapsa filas; OVER() las mantiene. ROW_NUMBER, PARTITION BY y ORDER BY con un caso real: el pedido más alto de cada cliente.</p><span class="more">Leer en LinkedIn ↗</span>
+  </a>
+  <a class="post reveal " href="https://es.linkedin.com/posts/juan-cortes-paredes_limpiar-dataset-real-activity-7523367391041572864-ATzW" target="_blank" rel="noopener">
+    <div class="meta"><span class="tag">Python</span><span>nov 2026</span></div>
+    <h3>Limpiar un dataset real: 2.000 clientes y 33 columnas</h3><p>Fechas como texto, 131 nulos, edades imposibles y 4 métodos de outliers que dan 251, 40, 4 y 60 casos. Elegir el método también es analizar.</p><span class="more">Leer en LinkedIn ↗</span>
+  </a></div>
     <div class="allposts reveal"><a class="btn" href="https://www.linkedin.com/in/juan-cortes-paredes/recent-activity/all/" target="_blank" rel="noopener">Ver todos en LinkedIn ↗</a></div>
   </div>
 </section>
@@ -669,13 +646,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 <footer><div class="wrap"><span>© <span id="y"></span> Juan Cortés Paredes</span><span>Hecho a mano con HTML, CSS y JavaScript.</span></div></footer>
 
-<script>
-/* email ensamblado en el navegador: no aparece en el HTML para los bots */
+<script>/* email ensamblado en el navegador: no aparece en el HTML para los bots */
 const EM=['infojuancortesp','gmail.com'].join('@');
 document.querySelectorAll('[data-mail]').forEach(a=>a.href='mailto:'+EM);
 document.querySelectorAll('[data-mail-text]').forEach(s=>s.textContent=EM);
 </script>
-
 <script>
 /* ============ POSTS (para añadir uno, copia una línea) ============ */
 const POSTS = [
@@ -729,26 +704,31 @@ document.getElementById('askForm').addEventListener('submit',e=>{e.preventDefaul
 document.querySelectorAll('#sugg button').forEach(b=>b.addEventListener('click',()=>ask(b.textContent)));
 log.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))log.classList.remove('open')});
 
-/* ============ PROYECTOS ============ */
+/* ============ PROYECTOS ============
+   Para añadir un proyecto, copia un bloque { } y rellénalo.
+   cat: 'Análisis de datos' | 'Performance marketing' | cualquier categoría nueva (crea su filtro sola)
+   media: {img:'ruta'} o {word:'NOMBRE', bg:'#color'}
+   mets: hasta 4 métricas · up:true las pinta en verde (mejora)
+*/
 const PROJECTS = [
-  {cat:'Análisis de datos', badge:'Proyecto final · NEOLAND',
+  {feat:true, cat:'Análisis de datos', badge:'Proyecto final · NEOLAND',
    media:{img:'assets/madrid-portada.webp', bg:'#e5294f', alt:'Portada del dashboard de Power BI del proyecto de Madrid'},
    t:'¿Encarecen los pisos turísticos el alquiler en Madrid?',
-   sum:'100 barrios y 5 fuentes cruzadas. El efecto de los pisos turísticos es significativo pero pequeño (~31 €/mes); pesan más la ubicación y la renta.',
-   mets:[{n:'100',l:'barrios analizados'},{n:'R² 0,70',l:'variación del precio explicada'},{n:'p = 0,033',l:'efecto Airbnb: significativo'}],
+   sum:'100 barrios, 5 fuentes y un dashboard de Power BI. El efecto de los pisos turísticos es significativo pero pequeño (como mucho ~31 €/mes); lo que más pesa es la ubicación y la renta.',
+   mets:[{n:'100',l:'barrios analizados'},{n:'R² 0,70',l:'variación del precio explicada'},{n:'p = 0,033',l:'efecto Airbnb: significativo, pero pequeño'}],
    tags:['ETL · 5 fuentes','Web scraping','GeoPandas','Regresión OLS','K-means','Power BI · DAX'],
    links:[{t:'Ver case study →',u:'proyectos/madrid/',primary:true},{t:'Código en GitHub ↗',u:'https://github.com/juancortesp/presion-turistica-alquiler-madrid',ext:true}]},
   {cat:'Análisis de datos', badge:'Machine learning · App',
-   media:{img:'assets/coches-portada.webp', bg:'#0f8a74', alt:'Portada del proyecto ¿Chollo o timo?'},
-   t:'¿Chollo o timo? Calculadora del precio justo de un coche',
-   sum:'71.220 anuncios de AutoScout24 y un modelo CatBoost que estima el precio justo de un coche usado y dice si es chollo o caro. Publicado como app web.',
-   mets:[{n:'2.118 €',l:'error medio en coches nuevos (8,5 %)'},{n:'−33 %',l:'error frente a comparar con el mismo modelo',up:true},{n:'R² 0,92',l:'variación del precio explicada'}],
+   media:{img:'assets/coches-portada.webp', bg:'#0f8a74', alt:'Portada del proyecto ¿Chollo o timo?: calculadora del precio justo de un coche de segunda mano'},
+   t:'¿Chollo o timo? Calculadora del precio justo de un coche de segunda mano',
+   sum:'71.220 anuncios de AutoScout24 y un modelo CatBoost que estima el precio justo de un coche usado y dice si un anuncio es un chollo, un precio normal o caro. Publicada como app web.',
+   mets:[{n:'2.118 €',l:'error medio en coches nuevos para el modelo (8,5 %)'},{n:'−33 %',l:'error frente a comparar con coches del mismo modelo y edad',up:true},{n:'R² 0,92',l:'variación del precio explicada'}],
    tags:['Web scraping','EDA','Random Forest','CatBoost','Streamlit'],
    links:[{t:'Ver case study →',u:'proyectos/coches/',primary:true},{t:'Probar la calculadora ↗',u:'https://chollo-o-timo-coches.streamlit.app',ext:true},{t:'Código en GitHub ↗',u:'https://github.com/juancortesp/chollo-o-timo',ext:true}]},
   {cat:'Performance marketing', badge:'Orenes Grupo · 2024 → 2025',
    media:{word:'VERSUS', bg:'linear-gradient(135deg,#0b1f24,#0f766e)'},
    t:'De fugas en el embudo a −37 % de coste por adquisición',
-   sum:'Apuestas deportivas y casino. Diagnóstico del embudo, landing dedicada y separación de la inversión por vertical para medir y optimizar.',
+   sum:'Apuestas deportivas y casino. Diagnóstico del embudo y de las palabras clave, landing dedicada y separación de la inversión por vertical.',
    mets:[{n:'−37 %',l:'CPA',up:true},{n:'−29 %',l:'CPL',up:true},{n:'+14 %',l:'primeros depósitos',up:true},{n:'+9 %',l:'registros',up:true}],
    tags:['Análisis de embudo','A/B testing','Google Ads','KPIs'],
    more:{d:['Concordancia amplia sin filtros: muchos clics irrelevantes en un sector con CPC alto.','La web destacaba «Iniciar sesión» y no guiaba al usuario nuevo hacia el registro.','Cuota de impresiones baja por presupuesto y por calidad del anuncio.'],a:['Campañas reestructuradas con concordancia exacta y depuración de términos.','Landing dedicada a captación: mejor Quality Score y menor CPA.','Inversión separada por vertical (apuestas y casino) para medir y optimizar.']},
@@ -760,17 +740,9 @@ const PROJECTS = [
    mets:[{n:'+44 %',l:'registros',up:true},{n:'+23 %',l:'primeros depósitos',up:true},{n:'Break-even',l:'ROAS: de pérdidas a equilibrio',up:true}],
    tags:['Test de creatividades','Análisis de búsquedas','ROAS · CAC','Performance Max'],
    more:{d:['Google corregía «Winnder» por «winner» y se perdían búsquedas de marca.','Campañas sin estructura de embudo ni test de creatividades.','Modelo de negocio nuevo en España, con CAC y crecimiento no rentables.'],a:['Test de creatividades: UGC en lugar de imagen estática, detectando los ángulos que mejor funcionaban.','Activación de TikTok (paid y orgánico).','Campañas de marca en Performance Max para recuperar las búsquedas mal corregidas.']},
-   links:[{t:'Ver case study →',u:'proyectos/winnder/',primary:true}]},
-  {cat:'Performance marketing', badge:'Proyecto Personal · Beta',
-   media:{word:'🔥 ADBURN', bg:'linear-gradient(135deg,#1e1b4b,#e11d48)'},
-   t:'AdBurn: Detección de fatiga creativa en Meta Ads',
-   sum:'Escáner que analiza cada creatividad de Meta Ads, detecta fatiga con un test estadístico y te dice qué hacer con cada anuncio hoy.',
-   mets:[{n:'97 %',l:'de alertas correctas',up:true},{n:'96 %',l:'de anuncios quemados',up:true},{n:'2 %',l:'de falsos positivos'}],
-   tags:['Meta Ads','Test de significación','Privacidad local','CTR · ROAS'],
-   more:{d:['Meta solo avisa de fatiga en anuncios únicos.','Mirar el CTR a ojo engaña: un día malo no es fatiga.','Las reglas fijas fallan según la volatilidad de cada cuenta.'],a:['Test de significación con 3 días de caída.','Umbral calibrado automáticamente por cuenta.','Aisla la fatiga de caídas de cuenta o presupuesto.']},
-   links:[{t:'Ver case study →',u:'proyectos/adburn/',primary:true},{t:'Probar AdBurn ↗',u:'https://adburn.netlify.app/',ext:true}]}
+   links:[{t:'Ver case study →',u:'proyectos/winnder/',primary:true}]}
 ];
-const PAGE = 6;
+const PAGE = 4;               // tarjetas visibles antes de «Ver más»
 let pFilter = 'Todos', pShown = PAGE;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function card(p){
@@ -798,8 +770,10 @@ function renderProjects(){
   ft.querySelectorAll('button').forEach(b=>b.onclick=()=>{pFilter=b.dataset.f;pShown=PAGE;renderProjects()});
   const list = PROJECTS.filter(p=>pFilter==='Todos'||p.cat===pFilter);
   document.getElementById('pgrid').innerHTML = list.slice(0,pShown).map(card).join('');
+  const btn = document.getElementById('pmore'); btn.hidden = list.length <= pShown;
   document.getElementById('brands').style.display = (pFilter==='Todos'||pFilter==='Performance marketing') ? '' : 'none';
 }
+document.getElementById('pmore').addEventListener('click',()=>{pShown+=PAGE;renderProjects()});
 renderProjects();
 
 /* ============ UI ============ */
