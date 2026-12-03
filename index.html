@@ -240,17 +240,15 @@ details.more[open] summary::after{transform:rotate(180deg)}
 .proj .vis.cover img{width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .4s ease}
 .proj .vis.cover:hover img{transform:scale(1.03)}
 
-/* ===== proyectos en 2 columnas bien hechas ===== */
+/* ===== proyectos anchos (imagen izq, texto der) ===== */
 .pgrid2 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 24px;
-  align-items: stretch;
 }
 .pc {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -262,8 +260,12 @@ details.more[open] summary::after{transform:rotate(180deg)}
   border-color: #d8ccfb;
 }
 .pc .media {
-  aspect-ratio: 16/9;
-  width: 100%;
+  position: relative;
+  aspect-ratio: auto;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 .pc .media img {
@@ -275,37 +277,40 @@ details.more[open] summary::after{transform:rotate(180deg)}
 .pc:hover .media img {
   transform: scale(1.03);
 }
+/* Arreglo para que VERSUS y WINNDER se vean centrados y grandes */
+.pc .media .wordmark {
+  font-weight: 900;
+  font-size: clamp(34px, 5vw, 52px);
+  letter-spacing: -2px;
+  color: #fff;
+  text-align: center;
+}
 .pc .pb {
-  padding: 20px;
+  padding: 30px;
   display: flex;
   flex-direction: column;
-  flex: 1;
   gap: 12px;
+  justify-content: center;
 }
 .pc h3 {
-  font-size: 19px;
+  font-size: 21px;
   line-height: 1.25;
-  letter-spacing: -.3px;
+  letter-spacing: -.5px;
   margin: 0;
 }
 .pc .sum {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.5;
   margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 .pc .mets {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
   gap: 8px;
-  margin-top: auto;
+  margin-top: 4px;
   margin-bottom: 4px;
 }
-/* AQUÍ ESTÁ EL ARREGLO: devolvemos el fondo, el borde y el redondeo a las métricas */
 .pc .met {
   padding: 10px 12px;
   border: 1px solid var(--line);
@@ -329,25 +334,19 @@ details.more[open] summary::after{transform:rotate(180deg)}
 }
 .pc .links {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-top: 4px;
-}
-.pc.feat {
-  grid-column: auto;
-  display: flex;
-  flex-direction: column;
-}
-.pc.feat .media {
-  aspect-ratio: 16/9;
-}
-.pc.feat h3 {
-  font-size: 19px;
+  margin-top: 6px;
 }
 @media (max-width: 860px) {
-  .pgrid2 { grid-template-columns: 1fr; }
+  .pc {
+    grid-template-columns: 1fr;
+  }
+  .pc .media {
+    aspect-ratio: 16/9;
+    min-height: auto;
+  }
 }
-
 /* posts */
 .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .post{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-decoration:none;color:var(--text);transition:.15s}
@@ -585,7 +584,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     <div class="head reveal"><span class="kicker">Proyectos</span><h2>Proyectos de análisis de datos</h2><p>Análisis de datos de principio a fin y casos reales de performance marketing con resultados medidos.</p></div>
     <div class="ftabs" role="group" aria-label="Filtrar proyectos" id="ftabs"><button type="button" aria-pressed="true" data-f="Todos">Todos<span class="c">5</span></button><button type="button" aria-pressed="false" data-f="Análisis de datos">Análisis de datos<span class="c">2</span></button><button type="button" aria-pressed="false" data-f="Performance marketing">Performance marketing<span class="c">2</span></button></div>
     <div class="pgrid2" id="pgrid" aria-live="polite"></div>
-    <div class="pmore"><button class="btn" id="pmore" type="button" hidden>Ver más proyectos</button></div>
     <div class="brands reveal" id="brands">
       <div><span class="kicker">Marcas y clientes</span></div>
       <div class="blist">
@@ -800,10 +798,8 @@ function renderProjects(){
   ft.querySelectorAll('button').forEach(b=>b.onclick=()=>{pFilter=b.dataset.f;pShown=PAGE;renderProjects()});
   const list = PROJECTS.filter(p=>pFilter==='Todos'||p.cat===pFilter);
   document.getElementById('pgrid').innerHTML = list.slice(0,pShown).map(card).join('');
-  const btn = document.getElementById('pmore'); btn.hidden = list.length <= pShown;
   document.getElementById('brands').style.display = (pFilter==='Todos'||pFilter==='Performance marketing') ? '' : 'none';
 }
-document.getElementById('pmore').addEventListener('click',()=>{pShown+=PAGE;renderProjects()});
 renderProjects();
 
 /* ============ UI ============ */
