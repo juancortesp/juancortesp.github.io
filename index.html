@@ -241,14 +241,88 @@ details.more[open] summary::after{transform:rotate(180deg)}
 .proj .vis.cover:hover img{transform:scale(1.03)}
 
 /* ===== proyectos escalables ===== */
-.pgrid2{display:grid;grid-template-columns:repeat(2, 1fr);gap:20px}
-.pgrid2 .pc{display:flex;flex-direction:column}
-.pgrid2 .pc .media{aspect-ratio:16/9;min-height:auto}
-.pgrid2 .pc .media img{object-fit:cover}
-@media (max-width:860px){
-  .pgrid2{grid-template-columns:1fr}
-  .pc.feat{display:flex;flex-direction:column}
-  .pc.feat .media{aspect-ratio:16/9}
+.pgrid2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: stretch; /* Iguala la altura de las tarjetas */
+}
+.pc {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  height: 100%; /* Ocupa toda la celda */
+  transition: .15s;
+}
+.pc:hover {
+  box-shadow: var(--shadow);
+  border-color: #d8ccfb;
+}
+.pc .media {
+  aspect-ratio: 16/9;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.pc .media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pc .pb {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* Ocupa el resto de la tarjeta */
+}
+.pc h3 {
+  font-size: 18px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+  letter-spacing: -.3px;
+}
+.pc .sum {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* Corta el texto a 3 líneas máximo */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pc .mets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.pc .met .n {
+  font-size: 18px;
+}
+.pc .links {
+  margin-top: auto; /* Empuja los botones al fondo de la tarjeta */
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* Eliminamos los estilos de "destacado" para que todas sean iguales */
+.pc.feat {
+  grid-column: auto;
+  display: flex;
+  flex-direction: column;
+}
+.pc.feat .media {
+  aspect-ratio: 16/9;
+}
+
+@media (max-width: 860px) {
+  .pgrid2 { grid-template-columns: 1fr; }
 }
 
 /* posts */
@@ -486,7 +560,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <section class="s" id="proyectos">
   <div class="wrap">
     <div class="head reveal"><span class="kicker">Proyectos</span><h2>Proyectos de análisis de datos</h2><p>Análisis de datos de principio a fin y casos reales de performance marketing con resultados medidos.</p></div>
-    <div class="ftabs" role="group" aria-label="Filtrar proyectos" id="ftabs"><button type="button" aria-pressed="true" data-f="Todos">Todos<span class="c">4</span></button><button type="button" aria-pressed="false" data-f="Análisis de datos">Análisis de datos<span class="c">2</span></button><button type="button" aria-pressed="false" data-f="Performance marketing">Performance marketing<span class="c">2</span></button></div>
+    <div class="ftabs" role="group" aria-label="Filtrar proyectos" id="ftabs"><button type="button" aria-pressed="true" data-f="Todos">Todos<span class="c">5</span></button><button type="button" aria-pressed="false" data-f="Análisis de datos">Análisis de datos<span class="c">2</span></button><button type="button" aria-pressed="false" data-f="Performance marketing">Performance marketing<span class="c">2</span></button></div>
     <div class="pgrid2" id="pgrid" aria-live="polite"><article class="pc feat"><a class="media" href="proyectos/madrid/" style="background:#e5294f"><img src="assets/madrid-portada.webp" alt="Portada del dashboard de Power BI del proyecto de Madrid" loading="lazy"></a><div class="pb">
     <div class="tagrow"><span class="badge ok">Análisis de datos</span><span class="badge">Proyecto final · NEOLAND</span></div>
     <h3>¿Encarecen los pisos turísticos el alquiler en Madrid?</h3><p class="sum">100 barrios, 5 fuentes y un dashboard de Power BI. El efecto de los pisos turísticos es significativo pero pequeño (como mucho ~31 €/mes); lo que más pesa es la ubicación y la renta.</p>
@@ -694,21 +768,21 @@ const PROJECTS = [
   {cat:'Análisis de datos', badge:'Proyecto final · NEOLAND',
    media:{img:'assets/madrid-portada.webp', bg:'#e5294f', alt:'Portada del dashboard de Power BI del proyecto de Madrid'},
    t:'¿Encarecen los pisos turísticos el alquiler en Madrid?',
-   sum:'100 barrios, 5 fuentes y un dashboard de Power BI. El efecto de los pisos turísticos es significativo pero pequeño (como mucho ~31 €/mes); lo que más pesa es la ubicación y la renta.',
-   mets:[{n:'100',l:'barrios analizados'},{n:'R² 0,70',l:'variación del precio explicada'},{n:'p = 0,033',l:'efecto Airbnb: significativo, pero pequeño'}],
+   sum:'100 barrios y 5 fuentes cruzadas. El efecto de los pisos turísticos es significativo pero pequeño (~31 €/mes); pesan más la ubicación y la renta.',
+   mets:[{n:'100',l:'barrios analizados'},{n:'R² 0,70',l:'variación del precio explicada'},{n:'p = 0,033',l:'efecto Airbnb: significativo'}],
    tags:['ETL · 5 fuentes','Web scraping','GeoPandas','Regresión OLS','K-means','Power BI · DAX'],
    links:[{t:'Ver case study →',u:'proyectos/madrid/',primary:true},{t:'Código en GitHub ↗',u:'https://github.com/juancortesp/presion-turistica-alquiler-madrid',ext:true}]},
   {cat:'Análisis de datos', badge:'Machine learning · App',
-   media:{img:'assets/coches-portada.webp', bg:'#0f8a74', alt:'Portada del proyecto ¿Chollo o timo?: calculadora del precio justo de un coche de segunda mano'},
-   t:'¿Chollo o timo? Calculadora del precio justo de un coche de segunda mano',
-   sum:'71.220 anuncios de AutoScout24 y un modelo CatBoost que estima el precio justo de un coche usado y dice si un anuncio es un chollo, un precio normal o caro. Publicada como app web.',
-   mets:[{n:'2.118 €',l:'error medio en coches nuevos para el modelo (8,5 %)'},{n:'−33 %',l:'error frente a comparar con coches del mismo modelo y edad',up:true},{n:'R² 0,92',l:'variación del precio explicada'}],
+   media:{img:'assets/coches-portada.webp', bg:'#0f8a74', alt:'Portada del proyecto ¿Chollo o timo?'},
+   t:'¿Chollo o timo? Calculadora del precio justo de un coche',
+   sum:'71.220 anuncios de AutoScout24 y un modelo CatBoost que estima el precio justo de un coche usado y dice si es chollo o caro. Publicado como app web.',
+   mets:[{n:'2.118 €',l:'error medio en coches nuevos (8,5 %)'},{n:'−33 %',l:'error frente a comparar con el mismo modelo',up:true},{n:'R² 0,92',l:'variación del precio explicada'}],
    tags:['Web scraping','EDA','Random Forest','CatBoost','Streamlit'],
    links:[{t:'Ver case study →',u:'proyectos/coches/',primary:true},{t:'Probar la calculadora ↗',u:'https://chollo-o-timo-coches.streamlit.app',ext:true},{t:'Código en GitHub ↗',u:'https://github.com/juancortesp/chollo-o-timo',ext:true}]},
   {cat:'Performance marketing', badge:'Orenes Grupo · 2024 → 2025',
    media:{word:'VERSUS', bg:'linear-gradient(135deg,#0b1f24,#0f766e)'},
    t:'De fugas en el embudo a −37 % de coste por adquisición',
-   sum:'Apuestas deportivas y casino. Diagnóstico del embudo y de las palabras clave, landing dedicada y separación de la inversión por vertical.',
+   sum:'Apuestas deportivas y casino. Diagnóstico del embudo, landing dedicada y separación de la inversión por vertical para medir y optimizar.',
    mets:[{n:'−37 %',l:'CPA',up:true},{n:'−29 %',l:'CPL',up:true},{n:'+14 %',l:'primeros depósitos',up:true},{n:'+9 %',l:'registros',up:true}],
    tags:['Análisis de embudo','A/B testing','Google Ads','KPIs'],
    more:{d:['Concordancia amplia sin filtros: muchos clics irrelevantes en un sector con CPC alto.','La web destacaba «Iniciar sesión» y no guiaba al usuario nuevo hacia el registro.','Cuota de impresiones baja por presupuesto y por calidad del anuncio.'],a:['Campañas reestructuradas con concordancia exacta y depuración de términos.','Landing dedicada a captación: mejor Quality Score y menor CPA.','Inversión separada por vertical (apuestas y casino) para medir y optimizar.']},
@@ -721,11 +795,11 @@ const PROJECTS = [
    tags:['Test de creatividades','Análisis de búsquedas','ROAS · CAC','Performance Max'],
    more:{d:['Google corregía «Winnder» por «winner» y se perdían búsquedas de marca.','Campañas sin estructura de embudo ni test de creatividades.','Modelo de negocio nuevo en España, con CAC y crecimiento no rentables.'],a:['Test de creatividades: UGC en lugar de imagen estática, detectando los ángulos que mejor funcionaban.','Activación de TikTok (paid y orgánico).','Campañas de marca en Performance Max para recuperar las búsquedas mal corregidas.']},
    links:[{t:'Ver case study →',u:'proyectos/winnder/',primary:true}]},
-    {cat:'Performance marketing', badge:'Proyecto Personal · Beta',
+  {cat:'Performance marketing', badge:'Proyecto Personal · Beta',
    media:{word:'🔥 ADBURN', bg:'linear-gradient(135deg,#1e1b4b,#e11d48)'},
    t:'AdBurn: Detección de fatiga creativa en Meta Ads',
    sum:'Escáner que analiza cada creatividad de Meta Ads, detecta fatiga con un test estadístico y te dice qué hacer con cada anuncio hoy.',
-   mets:[{n:'97 %',l:'de alertas correctas',up:true},{n:'96 %',l:'de anuncios quemados detectados',up:true},{n:'2 %',l:'de falsos positivos'}],
+   mets:[{n:'97 %',l:'de alertas correctas',up:true},{n:'96 %',l:'de anuncios quemados',up:true},{n:'2 %',l:'de falsos positivos'}],
    tags:['Meta Ads','Test de significación','Privacidad local','CTR · ROAS'],
    more:{d:['Meta solo avisa de fatiga en anuncios únicos.','Mirar el CTR a ojo engaña: un día malo no es fatiga.','Las reglas fijas fallan según la volatilidad de cada cuenta.'],a:['Test de significación con 3 días de caída.','Umbral calibrado automáticamente por cuenta.','Aisla la fatiga de caídas de cuenta o presupuesto.']},
    links:[{t:'Ver case study →',u:'proyectos/adburn/',primary:true},{t:'Probar AdBurn ↗',u:'https://adburn.netlify.app/',ext:true}]}
