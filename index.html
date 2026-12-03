@@ -240,21 +240,21 @@ details.more[open] summary::after{transform:rotate(180deg)}
 .proj .vis.cover img{width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .4s ease}
 .proj .vis.cover:hover img{transform:scale(1.03)}
 
-/* ===== proyectos escalables ===== */
+/* ===== proyectos en 2 columnas bien hechas ===== */
 .pgrid2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
-  align-items: stretch; /* Iguala la altura de las tarjetas */
+  align-items: stretch;
 }
 .pc {
   display: flex;
   flex-direction: column;
+  height: 100%;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: 20px;
   overflow: hidden;
-  height: 100%; /* Ocupa toda la celda */
   transition: .15s;
 }
 .pc:hover {
@@ -264,54 +264,61 @@ details.more[open] summary::after{transform:rotate(180deg)}
 .pc .media {
   aspect-ratio: 16/9;
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
 }
 .pc .media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform .4s;
+}
+.pc:hover .media img {
+  transform: scale(1.03);
 }
 .pc .pb {
-  padding: 20px 22px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  flex: 1; /* Ocupa el resto de la tarjeta */
+  flex: 1;
+  gap: 12px;
 }
 .pc h3 {
-  font-size: 18px;
-  line-height: 1.3;
-  margin-bottom: 8px;
+  font-size: 19px;
+  line-height: 1.25;
   letter-spacing: -.3px;
+  margin: 0;
 }
 .pc .sum {
   font-size: 14px;
   color: var(--muted);
   line-height: 1.5;
-  margin-bottom: 16px;
+  margin: 0;
   display: -webkit-box;
-  -webkit-line-clamp: 3; /* Corta el texto a 3 líneas máximo */
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 .pc .mets {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
   gap: 8px;
-  margin-bottom: 16px;
+  margin-top: auto;
+}
+.pc .met {
+  padding: 8px 10px;
 }
 .pc .met .n {
   font-size: 18px;
 }
+.pc .met .l {
+  font-size: 11px;
+}
 .pc .links {
-  margin-top: auto; /* Empuja los botones al fondo de la tarjeta */
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  margin-top: 4px;
 }
-/* Eliminamos los estilos de "destacado" para que todas sean iguales */
 .pc.feat {
   grid-column: auto;
   display: flex;
@@ -320,7 +327,9 @@ details.more[open] summary::after{transform:rotate(180deg)}
 .pc.feat .media {
   aspect-ratio: 16/9;
 }
-
+.pc.feat h3 {
+  font-size: 19px;
+}
 @media (max-width: 860px) {
   .pgrid2 { grid-template-columns: 1fr; }
 }
@@ -804,7 +813,7 @@ const PROJECTS = [
    more:{d:['Meta solo avisa de fatiga en anuncios únicos.','Mirar el CTR a ojo engaña: un día malo no es fatiga.','Las reglas fijas fallan según la volatilidad de cada cuenta.'],a:['Test de significación con 3 días de caída.','Umbral calibrado automáticamente por cuenta.','Aisla la fatiga de caídas de cuenta o presupuesto.']},
    links:[{t:'Ver case study →',u:'proyectos/adburn/',primary:true},{t:'Probar AdBurn ↗',u:'https://adburn.netlify.app/',ext:true}]}
 ];
-const PAGE = 4;               // tarjetas visibles antes de «Ver más»
+const PAGE = 6;               // tarjetas visibles antes de «Ver más»
 let pFilter = 'Todos', pShown = PAGE;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function card(p){
