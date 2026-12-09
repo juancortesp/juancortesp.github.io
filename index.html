@@ -241,10 +241,9 @@ details.more[open] summary::after{transform:rotate(180deg)}
 .proj .vis.cover:hover img{transform:scale(1.03)}
 
 /* ===== proyectos escalables ===== */
-.pgrid2{display:grid;grid-template-columns:1fr;gap:20px}
-/* una fila por proyecto: imagen a la izquierda, texto a la derecha */
-.pgrid2 .pc{display:grid;grid-template-columns:1.05fr 1fr}
-.pgrid2 .pc .media{aspect-ratio:auto;min-height:100%}
+/* dos columnas: imagen arriba, texto debajo, para ver los proyectos de un vistazo */
+.pgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.pgrid2 .pc .media{aspect-ratio:16/9}
 .pgrid2 .pc .media img{object-fit:contain}
 .pc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.15s}
 .pc:hover{box-shadow:var(--shadow);border-color:#d8ccfb}
@@ -266,6 +265,9 @@ details.more[open] summary::after{transform:rotate(180deg)}
 .pc.feat .media{aspect-ratio:auto;min-height:100%}
 .pc.feat .media img{object-fit:contain}
 .pc.feat h3{font-size:27px}
+.pgrid2 .pc.feat{grid-column:auto;display:flex}
+.pgrid2 .pc.feat .media{aspect-ratio:16/9;min-height:0}
+.pgrid2 .pc.feat h3{font-size:21px}
 .pmore{text-align:center;margin-top:22px}
 .pmore button[hidden]{display:none}
 #brands{margin-top:22px}
@@ -506,21 +508,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <section class="s" id="proyectos">
   <div class="wrap">
     <div class="head reveal"><span class="kicker">Proyectos</span><h2>Proyectos de análisis de datos</h2><p>Análisis de datos de principio a fin y casos reales de performance marketing con resultados medidos.</p></div>
-    <div class="ftabs" role="group" aria-label="Filtrar proyectos" id="ftabs"><button type="button" aria-pressed="true" data-f="Todos">Todos<span class="c">4</span></button><button type="button" aria-pressed="false" data-f="Análisis de datos">Análisis de datos<span class="c">2</span></button><button type="button" aria-pressed="false" data-f="Performance marketing">Performance marketing<span class="c">2</span></button></div>
+    <div class="ftabs" role="group" aria-label="Filtrar proyectos" id="ftabs"><button type="button" aria-pressed="true" data-f="Todos">Todos<span class="c">5</span></button><button type="button" aria-pressed="false" data-f="Análisis de datos">Análisis de datos<span class="c">3</span></button><button type="button" aria-pressed="false" data-f="Performance marketing">Performance marketing<span class="c">2</span></button></div>
     <div class="pgrid2" id="pgrid" aria-live="polite"><article class="pc feat"><a class="media" href="proyectos/madrid/" style="background:#e5294f"><img src="assets/madrid-portada.webp" alt="Portada del dashboard de Power BI del proyecto de Madrid" loading="lazy"></a><div class="pb">
     <div class="tagrow"><span class="badge ok">Análisis de datos</span><span class="badge">Proyecto final · NEOLAND</span></div>
     <h3>¿Encarecen los pisos turísticos el alquiler en Madrid?</h3><p class="sum">100 barrios, 5 fuentes y un dashboard de Power BI. El efecto de los pisos turísticos es significativo pero pequeño (como mucho ~31 €/mes); lo que más pesa es la ubicación y la renta.</p>
     <div class="mets"><div class="met"><div class="n ">100</div><div class="l">barrios analizados</div></div><div class="met"><div class="n ">R² 0,70</div><div class="l">variación del precio explicada</div></div><div class="met"><div class="n ">p = 0,033</div><div class="l">efecto Airbnb: significativo, pero pequeño</div></div></div>
     
     <div class="pills"><span class="pill">ETL · 5 fuentes</span><span class="pill">Web scraping</span><span class="pill">GeoPandas</span><span class="pill">Regresión OLS</span><span class="pill">K-means</span><span class="pill">Power BI · DAX</span></div>
-    <div class="links"><a class="btn primary" href="proyectos/madrid/">Ver case study →</a><a class="btn " href="https://github.com/juancortesp/presion-turistica-alquiler-madrid" target="_blank" rel="noopener">Código en GitHub ↗</a></div>
+    <div class="links"><a class="btn primary" href="proyectos/madrid/" >Ver case study →</a><a class="btn " href="https://github.com/juancortesp/presion-turistica-alquiler-madrid" target="_blank" rel="noopener">Código en GitHub ↗</a></div>
   </div></article><article class="pc "><a class="media" href="proyectos/coches/" style="background:#0f8a74"><img src="assets/coches-portada.webp" alt="Portada del proyecto ¿Chollo o timo?: calculadora del precio justo de un coche de segunda mano" loading="lazy"></a><div class="pb">
     <div class="tagrow"><span class="badge ok">Análisis de datos</span><span class="badge">Machine learning · App</span></div>
     <h3>¿Chollo o timo? Calculadora del precio justo de un coche de segunda mano</h3><p class="sum">71.220 anuncios de AutoScout24 y un modelo CatBoost que estima el precio justo de un coche usado y dice si un anuncio es un chollo, un precio normal o caro. Publicada como app web.</p>
     <div class="mets"><div class="met"><div class="n ">2.118 €</div><div class="l">error medio en coches nuevos para el modelo (8,5 %)</div></div><div class="met"><div class="n up">−33 %</div><div class="l">error frente a comparar con coches del mismo modelo y edad</div></div><div class="met"><div class="n ">R² 0,92</div><div class="l">variación del precio explicada</div></div></div>
     
     <div class="pills"><span class="pill">Web scraping</span><span class="pill">EDA</span><span class="pill">Random Forest</span><span class="pill">CatBoost</span><span class="pill">Streamlit</span></div>
-    <div class="links"><a class="btn primary" href="proyectos/coches/">Ver case study →</a><a class="btn " href="https://chollo-o-timo-coches.streamlit.app" target="_blank" rel="noopener">Probar la calculadora ↗</a><a class="btn " href="https://github.com/juancortesp/chollo-o-timo" target="_blank" rel="noopener">Código en GitHub ↗</a></div>
+    <div class="links"><a class="btn primary" href="proyectos/coches/" >Ver case study →</a><a class="btn " href="https://chollo-o-timo-coches.streamlit.app" target="_blank" rel="noopener">Probar la calculadora ↗</a><a class="btn " href="https://github.com/juancortesp/chollo-o-timo" target="_blank" rel="noopener">Código en GitHub ↗</a></div>
+  </div></article><article class="pc "><a class="media" href="proyectos/adburn/" style="background:linear-gradient(135deg,#17130f 0%,#7c1d0e 45%,#f97316 100%)"><span class="wordmark">AdBurn</span></a><div class="pb">
+    <div class="tagrow"><span class="badge ok">Análisis de datos</span><span class="badge">Herramienta web · Beta</span></div>
+    <h3>AdBurn: detector de fatiga creativa para anuncios de Meta</h3><p class="sum">Subes el export de Meta Ads (CSV o Excel) y AdBurn detecta con un test estadístico qué anuncios se están quemando, les pone una nota de 0 a 10 y dice qué hacer con cada uno. Todo se procesa en el navegador.</p>
+    <div class="mets"><div class="met"><div class="n ">97 %</div><div class="l">alertas correctas (backtest sintético)</div></div><div class="met"><div class="n ">98 %</div><div class="l">anuncios quemados detectados</div></div><div class="met"><div class="n ">2 %</div><div class="l">falsas alarmas</div></div></div>
+    
+    <div class="pills"><span class="pill">Test estadístico</span><span class="pill">Detección de fatiga</span><span class="pill">Hook rate</span><span class="pill">JavaScript</span><span class="pill">Python · tests</span><span class="pill">Privacidad local</span></div>
+    <div class="links"><a class="btn primary" href="proyectos/adburn/" >Ver case study →</a><a class="btn " href="https://adburn.netlify.app/" target="_blank" rel="noopener">Probar AdBurn ↗</a></div>
   </div></article><article class="pc "><a class="media" href="proyectos/versus/" style="background:linear-gradient(135deg,#0b1f24,#0f766e)"><span class="wordmark">VERSUS</span></a><div class="pb">
     <div class="tagrow"><span class="badge ">Performance marketing</span><span class="badge">Orenes Grupo · 2024 → 2025</span></div>
     <h3>De fugas en el embudo a −37 % de coste por adquisición</h3><p class="sum">Apuestas deportivas y casino. Diagnóstico del embudo y de las palabras clave, landing dedicada y separación de la inversión por vertical.</p>
@@ -529,7 +538,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       <div class="step"><b>Diagnóstico</b><ul><li>Concordancia amplia sin filtros: muchos clics irrelevantes en un sector con CPC alto.</li><li>La web destacaba «Iniciar sesión» y no guiaba al usuario nuevo hacia el registro.</li><li>Cuota de impresiones baja por presupuesto y por calidad del anuncio.</li></ul></div>
       <div class="step"><b>Acciones</b><ul><li>Campañas reestructuradas con concordancia exacta y depuración de términos.</li><li>Landing dedicada a captación: mejor Quality Score y menor CPA.</li><li>Inversión separada por vertical (apuestas y casino) para medir y optimizar.</li></ul></div></div></details>
     <div class="pills"><span class="pill">Análisis de embudo</span><span class="pill">A/B testing</span><span class="pill">Google Ads</span><span class="pill">KPIs</span></div>
-    
+    <div class="links"><a class="btn primary" href="proyectos/versus/" >Ver case study →</a></div>
   </div></article><article class="pc "><a class="media" href="proyectos/winnder/" style="background:linear-gradient(135deg,#111827,#4d7c0f)"><span class="wordmark">WINNDER</span></a><div class="pb">
     <div class="tagrow"><span class="badge ">Performance marketing</span><span class="badge">Orenes Grupo · 2024 → 2025</span></div>
     <h3>De ROAS negativo a break-even</h3><p class="sum">Plataforma de competiciones de videojuegos con CAC no rentable y búsquedas de marca perdidas («Winnder» → «winner»).</p>
@@ -538,7 +547,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       <div class="step"><b>Diagnóstico</b><ul><li>Google corregía «Winnder» por «winner» y se perdían búsquedas de marca.</li><li>Campañas sin estructura de embudo ni test de creatividades.</li><li>Modelo de negocio nuevo en España, con CAC y crecimiento no rentables.</li></ul></div>
       <div class="step"><b>Acciones</b><ul><li>Test de creatividades: UGC en lugar de imagen estática, detectando los ángulos que mejor funcionaban.</li><li>Activación de TikTok (paid y orgánico).</li><li>Campañas de marca en Performance Max para recuperar las búsquedas mal corregidas.</li></ul></div></div></details>
     <div class="pills"><span class="pill">Test de creatividades</span><span class="pill">Análisis de búsquedas</span><span class="pill">ROAS · CAC</span><span class="pill">Performance Max</span></div>
-    
+    <div class="links"><a class="btn primary" href="proyectos/winnder/" >Ver case study →</a></div>
   </div></article></div>
     <div class="pmore"><button class="btn" id="pmore" type="button" hidden>Ver más proyectos</button></div>
     <div class="brands reveal" id="brands">
@@ -725,6 +734,13 @@ const PROJECTS = [
    mets:[{n:'2.118 €',l:'error medio en coches nuevos para el modelo (8,5 %)'},{n:'−33 %',l:'error frente a comparar con coches del mismo modelo y edad',up:true},{n:'R² 0,92',l:'variación del precio explicada'}],
    tags:['Web scraping','EDA','Random Forest','CatBoost','Streamlit'],
    links:[{t:'Ver case study →',u:'proyectos/coches/',primary:true},{t:'Probar la calculadora ↗',u:'https://chollo-o-timo-coches.streamlit.app',ext:true},{t:'Código en GitHub ↗',u:'https://github.com/juancortesp/chollo-o-timo',ext:true}]},
+  {cat:'Análisis de datos', badge:'Herramienta web · Beta',
+   media:{word:'AdBurn', bg:'linear-gradient(135deg,#17130f 0%,#7c1d0e 45%,#f97316 100%)'},
+   t:'AdBurn: detector de fatiga creativa para anuncios de Meta',
+   sum:'Subes el export de Meta Ads (CSV o Excel) y AdBurn detecta con un test estadístico qué anuncios se están quemando, les pone una nota de 0 a 10 y dice qué hacer con cada uno. Todo se procesa en el navegador.',
+   mets:[{n:'97 %',l:'alertas correctas (backtest sintético)'},{n:'98 %',l:'anuncios quemados detectados'},{n:'2 %',l:'falsas alarmas'}],
+   tags:['Test estadístico','Detección de fatiga','Hook rate','JavaScript','Python · tests','Privacidad local'],
+   links:[{t:'Ver case study →',u:'proyectos/adburn/',primary:true},{t:'Probar AdBurn ↗',u:'https://adburn.netlify.app/',ext:true}]},
   {cat:'Performance marketing', badge:'Orenes Grupo · 2024 → 2025',
    media:{word:'VERSUS', bg:'linear-gradient(135deg,#0b1f24,#0f766e)'},
    t:'De fugas en el embudo a −37 % de coste por adquisición',
@@ -742,7 +758,7 @@ const PROJECTS = [
    more:{d:['Google corregía «Winnder» por «winner» y se perdían búsquedas de marca.','Campañas sin estructura de embudo ni test de creatividades.','Modelo de negocio nuevo en España, con CAC y crecimiento no rentables.'],a:['Test de creatividades: UGC en lugar de imagen estática, detectando los ángulos que mejor funcionaban.','Activación de TikTok (paid y orgánico).','Campañas de marca en Performance Max para recuperar las búsquedas mal corregidas.']},
    links:[{t:'Ver case study →',u:'proyectos/winnder/',primary:true}]}
 ];
-const PAGE = 4;               // tarjetas visibles antes de «Ver más»
+const PAGE = 6;               // tarjetas visibles antes de «Ver más»
 let pFilter = 'Todos', pShown = PAGE;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function card(p){
