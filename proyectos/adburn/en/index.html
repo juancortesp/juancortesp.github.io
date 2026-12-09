@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AdBurn: See your ads in thermal vision</title>
-<meta name="description" content="Scanner that analyzes every creative, detects fatigue with a statistical test and tells you what to do with each ad: scale, watch, line up a replacement or pause.">
-<meta property="og:title" content="AdBurn: Creative fatigue detection on Meta Ads">
-<meta property="og:description" content="Scanner that analyzes every creative, detects fatigue with a statistical test and tells you what to do with each ad.">
+<title>AdBurn: creative fatigue detector for Meta ads</title>
+<meta name="description" content="Web tool that reads your Meta Ads export (CSV or Excel), uses a statistical test to spot which ads are burning out, scores each one from 0 to 10 and tells you what to do with it.">
+<meta property="og:title" content="AdBurn: creative fatigue detection for Meta Ads">
+<meta property="og:description" content="Upload your Meta Ads export and find out which ads are burning out, with a 0–10 score and an action for each one.">
 <meta property="og:image" content="https://juancortesp.github.io/assets/og-portada.jpg">
 <link rel="alternate" hreflang="es" href="https://juancortesp.github.io/proyectos/adburn/">
 <link rel="alternate" hreflang="en" href="https://juancortesp.github.io/proyectos/adburn/en/">
@@ -171,7 +171,7 @@ dialog .dcap{color:#e9e3ff;text-align:center;margin-top:10px;font-size:14px}
 <header class="bar">
   <div class="wrap">
     <a class="back" href="../../../en/#proyectos"><img src="../../../assets/juan-64.webp" alt="" width="32" height="32">← Back to portfolio</a>
-    <ul class="toc" id="toc"><li><a href="#pregunta">Context</a></li><li><a href="#proceso">Problem</a></li><li><a href="#hallazgos">Solution</a></li><li><a href="#conclusiones">Results</a></li></ul>
+    <ul class="toc" id="toc"><li><a href="#pregunta">Context</a></li><li><a href="#proceso">Problem</a></li><li><a href="#hallazgos">How it works</a></li><li><a href="#conclusiones">Results</a></li></ul>
     <div class="right">
       <div class="lang-sw" role="group" aria-label="Language"><a href="../" lang="es" hreflang="es">ES</a><a href="./" lang="en" aria-current="true">EN</a></div>
     </div>
@@ -182,56 +182,57 @@ dialog .dcap{color:#e9e3ff;text-align:center;margin-top:10px;font-size:14px}
 <div class="intro">
   <div class="wrap">
     <p class="crumbs"><a href="../../../en/">Home</a> / <a href="../../../en/#proyectos">Projects</a> / AdBurn</p>
-    <div class="tags"><span class="badge">Data App · Beta</span><span class="badge">Personal Project · 2026</span></div>
-    <h1>AdBurn: See your ads in thermal vision</h1>
-    <p class="lede">Scanner that analyzes every Meta Ads creative, detects creative fatigue with a statistical test, and tells you what to do with each ad today: scale, watch, line up a replacement or pause.</p>
+    <div class="tags"><span class="badge">Web tool · Beta</span><span class="badge">Personal project · 2026</span></div>
+    <h1>AdBurn: creative fatigue detector for Meta ads</h1>
+    <p class="lede">Upload your Meta Ads export (CSV or Excel) and AdBurn spots which ads are burning out, scores each one from 0 to 10 and tells you what to do with it: scale, keep, watch, line up a replacement or pause.</p>
     <p class="byline"><img src="../../../assets/juan-64.webp" alt="" width="28" height="28">By <a href="../../../en/" rel="author">Juan Cortés Paredes</a> · Data Analyst · Updated December 2026</p>
-    <div class="tldr"><strong>Short answer</strong><p>Creative fatigue gives no warning. Meta only flags it on single-ad ad sets, and by the time you notice, CPA has already spiked. <b>AdBurn</b> scans your ads using a significance test on clicks and three consecutive days of decline, calibrated automatically to your account's variance. Result: <b>97% correct alerts</b> and <b>96% of burnt ads caught</b>.</p></div>
-    <dl class="facts"><div><dt>Role</dt><dd>Creator & Data Analyst</dd></div><div><dt>Period</dt><dd>2026 (Beta)</dd></div><div><dt>Tools</dt><dd>Python / JS / Streamlit</dd></div><div><dt>Channel</dt><dd>Meta Ads (Facebook & Instagram)</dd></div></dl>
+    <div class="tldr"><strong>Short answer</strong><p>An ad that used to work stops working, and eyeballing the CTR cannot tell fatigue apart from a bad day or a budget increase. <b>AdBurn</b> compares every ad with its own baseline using a statistical test, requires three days of decline in a row and sets the alarm threshold from each account's normal variation. In a backtest on synthetic data, <b>97% of alerts are correct</b> and it catches <b>98% of burnt-out ads</b>.</p></div>
+    <dl class="facts"><div><dt>Role</dt><dd>Design, analysis and development</dd></div><div><dt>Period</dt><dd>December 2026 (beta)</dd></div><div><dt>Tools</dt><dd>JavaScript · Python · pytest</dd></div><div><dt>Data</dt><dd>Meta Ads Manager export (CSV or Excel)</dd></div></dl>
     <div class="cta"><a class="btn primary" href="https://adburn.netlify.app/" target="_blank" rel="noopener">Try AdBurn ↗</a></div>
-    <div class="kpis"><div class="kpi"><div class="n">97%</div><div class="l">of alerts are right</div></div><div class="kpi"><div class="n">96%</div><div class="l">of burnt ads caught</div></div><div class="kpi"><div class="n">2%</div><div class="l">false alarms on healthy ads</div></div><div class="kpi"><div class="n">100%</div><div class="l">privacy (data stays in browser)</div></div></div>
+    <div class="kpis"><div class="kpi"><div class="n">97%</div><div class="l">correct alerts (synthetic backtest)</div></div><div class="kpi"><div class="n">98%</div><div class="l">burnt-out ads detected</div></div><div class="kpi"><div class="n">2%</div><div class="l">false alarms on healthy ads</div></div><div class="kpi"><div class="n">0</div><div class="l">data sent to a server</div></div></div>
   </div>
 </div>
 
 <section class="s" id="pregunta" style="margin-top:72px">
   <div class="wrap narrow prose">
     <span class="kicker">Context</span>
-    <h2>How to detect fatigue before it burns your budget?</h2>
-    <p>In performance marketing, <b>creative fatigue</b> is the silent enemy. An ad that used to work stops doing so, but figuring out if it's real fatigue or just a bad day, a budget change, or a site issue is extremely hard.</p>
-    <p>Fixed rules ("pause if it drops 20%") don't work because every account has a different volatility. Meta only warns about fatigue in ad sets with a single ad.</p>
-    <p class="question">How do you know if an ad is actually burnt without wasting time or money?</p>
+    <h2>When is an ad really burnt out?</h2>
+    <p><b>Creative fatigue</b> is the drop in an ad's performance once its audience has seen it too many times. The trouble is that a CTR drop can also come from a bad day, from a budget increase that pushes the ad to a weaker audience, or from an issue affecting the whole account.</p>
+    <p>Fixed rules such as "pause if it drops 20%" do not work the same for every account, because each one has a different normal variation. And by the time the CPA goes up, the budget is already spent.</p>
+    <p class="question">How do you tell real fatigue from noise, ad by ad, without going through spreadsheets?</p>
   </div>
 </section>
 
 <section class="s" id="proceso">
   <div class="wrap">
-    <span class="kicker">The Problem</span>
-    <h2>Why current tools fall short</h2>
-    <div class="process p4"><div class="st"><h3>Meta doesn't tell you</h3><p>It only flags fatigue on single-ad sets. Elsewhere, you find out when CPA has already spiked.</p><span class="tool">Meta Ads</span></div><div class="st"><h3>Eyeballing CTR misleads</h3><p>One bad day is not fatigue. Confusing it with account-wide drops or budget increases creates false alarms.</p><span class="tool">Data analysis</span></div><div class="st"><h3>Fixed rules fail</h3><p>A 20% threshold doesn't work for every account. Normal volatility changes per account.</p><span class="tool">Statistics</span></div><div class="st"><h3>It's slow</h3><p>Reviewing ad by ad in spreadsheets doesn't scale when you have dozens of campaigns.</p><span class="tool">Excel / Sheets</span></div></div>
+    <span class="kicker">The problem</span>
+    <h2>Why looking at CTR is not enough</h2>
+    <div class="process p4"><div class="st"><h3>A bad day is not fatigue</h3><p>Daily data is noisy. Without a test, any dip looks like an alarm.</p><span class="tool">Statistics</span></div><div class="st"><h3>Budget changes mislead</h3><p>When spend goes up, the ad reaches a less relevant audience and CTR drops even if the creative is still healthy.</p><span class="tool">Confounders</span></div><div class="st"><h3>Every account is different</h3><p>A fixed threshold raises false alarms in volatile accounts and arrives late in stable ones.</p><span class="tool">Calibration</span></div><div class="st"><h3>It does not scale by hand</h3><p>Reviewing dozens of ads by date in a spreadsheet every week is slow and happens too late.</p><span class="tool">Excel / Sheets</span></div></div>
   </div>
 </section>
 
 <section class="s" id="hallazgos">
   <div class="wrap">
-    <span class="kicker">The Solution</span>
-    <h2>How AdBurn works</h2>
-    <div class="find"><div class="txt"><span class="num">01</span><h3>Statistics, not hunches</h3><ul><li>Significance test on clicks.</li><li>Requires <b>three consecutive days of decline</b> before raising the alarm.</li><li>One bad day triggers nothing.</li></ul></div><div class="brandpanel" style="background:linear-gradient(135deg,#1e1b4b,#e11d48)" aria-hidden="true"><span>🔥 ADBURN</span></div></div>
-    <div class="concl c3"><div class="cc"><div class="ic">02</div><h3>Custom threshold</h3><ul class="al"><li>The drop threshold is calculated from the real volatility of your healthy ads.</li><li>Recalculated on every load.</li></ul></div><div class="cc"><div class="ic">03</div><h3>Isolates fatigue from noise</h3><ul class="al"><li>Detects if the drop is due to fatigue or the whole account.</li><li>Differentiates budget increases or site breaks.</li></ul></div><div class="cc"><div class="ic">04</div><h3>Privacy & speed</h3><ul class="al"><li>Everything runs in the browser. Data is not sent to any server.</li><li>Ready in seconds with your Meta Ads export.</li></ul></div></div>
+    <span class="kicker">How it works</span>
+    <h2>From a Meta export to one action per ad</h2>
+    <div class="find"><div class="txt"><span class="num">01</span><h3>A statistical test, not a hunch</h3><ul><li>Compares each ad's latest days with its <b>14-day</b> baseline using a z-test on clicks.</li><li>Only raises the alarm after <b>three days in a row</b> of decline and with at least 50 clicks a week.</li><li>For video ads, the <b>hook rate</b> (3-second plays over impressions) triggers the alarm just like CTR.</li></ul></div><div class="brandpanel" style="background:linear-gradient(135deg,#17130f 0%,#7c1d0e 45%,#f97316 100%)" aria-hidden="true"><span>AdBurn</span></div></div>
+    <div class="concl c3"><div class="cc"><div class="ic">02</div><h3>A threshold for each account</h3><ul class="al"><li>The drop threshold is twice the account's normal variation, capped between 15% and 30%.</li><li>It is recalculated with every file: nothing to configure.</li></ul></div><div class="cc"><div class="ic">03</div><h3>Separates fatigue from noise</h3><ul class="al"><li>Flags when a drop coincides with a budget increase or hits the whole account.</li><li>Points out ad set problems. CPA is read without the last two days, which do not have all their conversions yet.</li></ul></div><div class="cc"><div class="ic">04</div><h3>A 0–10 score and what is failing</h3><ul class="al"><li>Every ad gets a score plus one per funnel stage: attention, retention, click, conversion and cost.</li><li>"What is failing" points to the first stage that falls short, compared with its ad set, campaign and account.</li></ul></div></div>
+    <div class="concl c3" style="margin-top:16px"><div class="cc"><div class="ic">05</div><h3>Colour triage</h3><ul class="al"><li>Red: burnt out or far below its campaign. Orange: fading. Yellow: dropping for another reason.</li><li>Green: healthy. Blue: not enough data yet.</li></ul></div><div class="cc"><div class="ic">06</div><h3>Reads any export</h3><ul class="al"><li>CSV or Excel, with Ads Manager columns in Spanish, English, Portuguese, French, Italian or German.</li><li>Handles each language's number and date formats.</li></ul></div><div class="cc"><div class="ic">07</div><h3>Privacy by design</h3><ul class="al"><li>The analysis runs in the browser: the file is never uploaded to a server.</li><li>No login and no connection to the ad account.</li></ul></div></div>
   </div>
 </section>
 
 <section class="s" id="conclusiones">
   <div class="wrap">
     <span class="kicker">Results</span>
-    <h2>Backtest Results</h2>
-    <div class="concl res"><div class="cc"><div class="ic">🔥</div><h3>Reliable detection</h3><p>97% of alerts were correct, catching 96% of burnt ads.</p></div><div class="cc"><div class="ic">🛡️</div><h3>Fewer false alarms</h3><p>Only 2% false positives on ads that were actually healthy.</p></div><div class="cc"><div class="ic">🎯</div><h3>Clear actions</h3><p>Every ad gets a color and an action: Scale, Watch, Replace or Pause.</p></div><div class="cc"><div class="ic">🔒</div><h3>Privacy by design</h3><p>No servers, no databases. Your Meta export is processed in your browser.</p></div></div>
+    <h2>How I validated it</h2>
+    <div class="concl res"><div class="cc"><div class="ic">01</div><h3>Backtest on 20 accounts</h3><p>On synthetic accounts where the fatigue was known in advance, 97% of alerts were correct and 98% of burnt-out ads were caught.</p></div><div class="cc"><div class="ic">02</div><h3>Few false alarms</h3><p>Only 2% of healthy ads got an alert, which is the costliest mistake because it leads to pausing what works.</p></div><div class="cc"><div class="ic">03</div><h3>Same engine in two languages</h3><p>The JavaScript web engine returns the same results as the Python reference version, checked with 29 Python tests and 22 web tests.</p></div><div class="cc"><div class="ic">04</div><h3>Still to validate</h3><p>The figures come from synthetic data. The next step is to check them against real exports and verify the Portuguese, French, Italian and German headers.</p></div></div>
 
     <h3 style="font-size:20px;margin-top:44px">Stack and metrics</h3>
-    <div class="pills"><span class="pill">Meta Ads API</span><span class="pill">Significance test</span><span class="pill">Fatigue analysis</span><span class="pill">Local privacy</span><span class="pill">CTR</span><span class="pill">ROAS</span><span class="pill">CPA</span><span class="pill">React / JS</span></div>
+    <div class="pills"><span class="pill">Z-test</span><span class="pill">Backtest</span><span class="pill">Synthetic data</span><span class="pill">CTR</span><span class="pill">Hook rate</span><span class="pill">Hold rate</span><span class="pill">CPA</span><span class="pill">CPM · frequency</span><span class="pill">JavaScript</span><span class="pill">Python · pytest</span></div>
 
     <div class="next">
       <h2>Want to see it in action?</h2>
-      <p>Try it with the demo account or upload your own CSV. No sign-up required and your data never leaves your browser.</p>
+      <p>Try it with the demo account or upload your own Meta Ads export. No sign-up needed, and the file never leaves your browser.</p>
       <div class="cta">
         <a class="btn primary" href="https://adburn.netlify.app/" target="_blank" rel="noopener">Try AdBurn ↗</a>
         <a class="btn" href="../../../en/#proyectos">← Back to projects</a>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AdBurn: Mira tus anuncios en modo térmico</title>
-<meta name="description" content="Escáner que analiza cada creatividad, detecta fatiga con un test estadístico y dice qué hacer con cada anuncio: escalar, vigilar, preparar reemplazo o pausar.">
-<meta property="og:title" content="AdBurn: Detección de fatiga creativa en Meta Ads">
-<meta property="og:description" content="Escáner que analiza cada creatividad, detecta fatiga con un test estadístico y dice qué hacer con cada anuncio.">
+<title>AdBurn: detector de fatiga creativa para anuncios de Meta</title>
+<meta name="description" content="Herramienta web que lee el export de Meta Ads (CSV o Excel), detecta con un test estadístico qué anuncios se están quemando, les pone una nota de 0 a 10 y dice qué hacer con cada uno.">
+<meta property="og:title" content="AdBurn: detector de fatiga creativa en Meta Ads">
+<meta property="og:description" content="Sube el export de Meta Ads y descubre qué anuncios se están quemando, con nota de 0 a 10 y una acción para cada uno.">
 <meta property="og:image" content="https://juancortesp.github.io/assets/og-portada.jpg">
 <link rel="alternate" hreflang="es" href="https://juancortesp.github.io/proyectos/adburn/">
 <link rel="alternate" hreflang="en" href="https://juancortesp.github.io/proyectos/adburn/en/">
@@ -171,7 +171,7 @@ dialog .dcap{color:#e9e3ff;text-align:center;margin-top:10px;font-size:14px}
 <header class="bar">
   <div class="wrap">
     <a class="back" href="../../#proyectos"><img src="../../assets/juan-64.webp" alt="" width="32" height="32">← Volver al portfolio</a>
-    <ul class="toc" id="toc"><li><a href="#pregunta">Contexto</a></li><li><a href="#proceso">Problema</a></li><li><a href="#hallazgos">Solución</a></li><li><a href="#conclusiones">Resultados</a></li></ul>
+    <ul class="toc" id="toc"><li><a href="#pregunta">Contexto</a></li><li><a href="#proceso">Problema</a></li><li><a href="#hallazgos">Cómo funciona</a></li><li><a href="#conclusiones">Resultados</a></li></ul>
     <div class="right">
       <div class="lang-sw" role="group" aria-label="Idioma"><a href="./" lang="es" aria-current="true">ES</a><a href="en/" lang="en" hreflang="en">EN</a></div>
     </div>
@@ -182,56 +182,57 @@ dialog .dcap{color:#e9e3ff;text-align:center;margin-top:10px;font-size:14px}
 <div class="intro">
   <div class="wrap">
     <p class="crumbs"><a href="../../">Inicio</a> / <a href="../../#proyectos">Proyectos</a> / AdBurn</p>
-    <div class="tags"><span class="badge">Data App · Beta</span><span class="badge">Proyecto Personal · 2026</span></div>
-    <h1>AdBurn: Mira tus anuncios en modo térmico</h1>
-    <p class="lede">Escáner que analiza cada creatividad de Meta Ads, detecta la fatiga publicitaria con un test estadístico y te dice qué hacer con cada anuncio hoy: escalar, vigilar, preparar reemplazo o pausar.</p>
+    <div class="tags"><span class="badge">Herramienta web · Beta</span><span class="badge">Proyecto personal · 2026</span></div>
+    <h1>AdBurn: detector de fatiga creativa para anuncios de Meta</h1>
+    <p class="lede">Subes el export de Meta Ads (CSV o Excel) y AdBurn detecta qué anuncios se están quemando, les pone una nota de 0 a 10 y te dice qué hacer con cada uno: escalar, mantener, vigilar, preparar el relevo o pausar.</p>
     <p class="byline"><img src="../../assets/juan-64.webp" alt="" width="28" height="28">Por <a href="../../" rel="author">Juan Cortés Paredes</a> · Data Analyst · Actualizado en diciembre de 2026</p>
-    <div class="tldr"><strong>Respuesta corta</strong><p>La fatiga creativa no avisa. Meta solo marca la fatiga en conjuntos con un solo anuncio y, cuando te das cuenta, el CPA ya se ha disparado. <b>AdBurn</b> escanea tus anuncios usando un test de significación sobre clics y tres días de caída consecutiva, calibrado automáticamente según la variación de tu cuenta. Resultado: <b>97% de alertas correctas</b> y <b>96% de anuncios quemados detectados</b>.</p></div>
-    <dl class="facts"><div><dt>Rol</dt><dd>Creador & Data Analyst</dd></div><div><dt>Periodo</dt><dd>2026 (Beta)</dd></div><div><dt>Herramientas</dt><dd>Python / JS / Streamlit</dd></div><div><dt>Canal</dt><dd>Meta Ads (Facebook e Instagram)</dd></div></dl>
+    <div class="tldr"><strong>Respuesta corta</strong><p>Un anuncio que funcionaba deja de hacerlo, y mirar el CTR a ojo no distingue la fatiga de un mal día o de una subida de presupuesto. <b>AdBurn</b> compara cada anuncio con su propio rendimiento de referencia mediante un test estadístico, exige tres días seguidos de caída y calcula el listón de alarma con la variación normal de cada cuenta. En un backtest con datos sintéticos acierta el <b>97 % de las alertas</b> y detecta el <b>98 % de los anuncios quemados</b>.</p></div>
+    <dl class="facts"><div><dt>Rol</dt><dd>Diseño, análisis y desarrollo</dd></div><div><dt>Periodo</dt><dd>Diciembre de 2026 (beta)</dd></div><div><dt>Herramientas</dt><dd>JavaScript · Python · pytest</dd></div><div><dt>Datos</dt><dd>Export de Meta Ads Manager (CSV o Excel)</dd></div></dl>
     <div class="cta"><a class="btn primary" href="https://adburn.netlify.app/" target="_blank" rel="noopener">Probar AdBurn ↗</a></div>
-    <div class="kpis"><div class="kpi"><div class="n">97%</div><div class="l">de alertas correctas</div></div><div class="kpi"><div class="n">96%</div><div class="l">de anuncios quemados detectados</div></div><div class="kpi"><div class="n">2%</div><div class="l">de falsos positivos</div></div><div class="kpi"><div class="n">100%</div><div class="l">privacidad (datos en el navegador)</div></div></div>
+    <div class="kpis"><div class="kpi"><div class="n">97 %</div><div class="l">alertas correctas (backtest sintético)</div></div><div class="kpi"><div class="n">98 %</div><div class="l">anuncios quemados detectados</div></div><div class="kpi"><div class="n">2 %</div><div class="l">falsas alarmas en anuncios sanos</div></div><div class="kpi"><div class="n">0</div><div class="l">datos enviados a un servidor</div></div></div>
   </div>
 </div>
 
 <section class="s" id="pregunta" style="margin-top:72px">
   <div class="wrap narrow prose">
     <span class="kicker">Contexto</span>
-    <h2>¿Cómo detectar la fatiga antes de que se queme el presupuesto?</h2>
-    <p>En el marketing de performance, la <b>fatiga creativa</b> es el enemigo silencioso. Un anuncio que funcionaba deja de hacerlo, pero identificar si es fatiga real o simplemente un mal día, un cambio de presupuesto o un problema en la web es extremadamente complicado.</p>
-    <p>Las reglas fijas ("pausa si cae un 20%") no funcionan porque cada cuenta tiene una volatilidad distinta. Meta solo avisa de la fatiga en conjuntos de anuncios con un solo anuncio.</p>
-    <p class="question">¿Cómo saber si un anuncio está realmente quemado sin perder tiempo ni dinero?</p>
+    <h2>¿Cuándo está quemado de verdad un anuncio?</h2>
+    <p>La <b>fatiga creativa</b> es la caída de rendimiento de un anuncio cuando el público ya lo ha visto demasiadas veces. El problema es que una caída del CTR también puede venir de un mal día, de una subida de presupuesto que lleva el anuncio a público peor o de un problema que afecta a toda la cuenta.</p>
+    <p>Las reglas fijas del tipo «pausa si cae un 20 %» no sirven igual para todas las cuentas, porque cada una tiene una variación normal distinta. Y cuando el CPA sube, el presupuesto ya se ha gastado.</p>
+    <p class="question">¿Cómo separar la fatiga real del ruido, anuncio por anuncio y sin revisar hojas de cálculo?</p>
   </div>
 </section>
 
 <section class="s" id="proceso">
   <div class="wrap">
-    <span class="kicker">El Problema</span>
-    <h2>Por qué las herramientas actuales no bastan</h2>
-    <div class="process p4"><div class="st"><h3>Meta no te avisa</h3><p>Solo marca fatiga en anuncios únicos. En el resto, te enteras cuando el CPA ya se ha disparado.</p><span class="tool">Meta Ads</span></div><div class="st"><h3>Mirar el CTR engaña</h3><p>Un solo día malo no es fatiga. Confundirlo con caídas generales o subidas de presupuesto genera falsas alarmas.</p><span class="tool">Análisis de datos</span></div><div class="st"><h3>Reglas fijas fallan</h3><p>Un umbral del 20% no sirve para todas las cuentas. La volatilidad normal cambia según la cuenta.</p><span class="tool">Estadística</span></div><div class="st"><h3>Es lento</h3><p>Revisar anuncio por anuncio en hojas de cálculo no escala cuando tienes decenas de campañas.</p><span class="tool">Excel / Sheets</span></div></div>
+    <span class="kicker">El problema</span>
+    <h2>Por qué mirar el CTR no basta</h2>
+    <div class="process p4"><div class="st"><h3>Un mal día no es fatiga</h3><p>Los datos diarios tienen mucho ruido. Sin un test, cualquier bajada parece una alarma.</p><span class="tool">Estadística</span></div><div class="st"><h3>El presupuesto engaña</h3><p>Al subir el gasto, el anuncio llega a público menos afín y el CTR baja aunque la creatividad siga sana.</p><span class="tool">Confusores</span></div><div class="st"><h3>Cada cuenta es distinta</h3><p>Un umbral fijo da falsas alarmas en cuentas volátiles y llega tarde en cuentas estables.</p><span class="tool">Calibración</span></div><div class="st"><h3>No escala a mano</h3><p>Revisar decenas de anuncios por fecha en una hoja de cálculo cada semana es lento y se hace tarde.</p><span class="tool">Excel / Sheets</span></div></div>
   </div>
 </section>
 
 <section class="s" id="hallazgos">
   <div class="wrap">
-    <span class="kicker">La Solución</span>
-    <h2>Cómo funciona AdBurn</h2>
-    <div class="find"><div class="txt"><span class="num">01</span><h3>Análisis estadístico, no corazonadas</h3><ul><li>Prueba de significación sobre los clics.</li><li>Requiere <b>tres días seguidos de caída</b> antes de dar la voz de alarma.</li><li>Un mal día no activa ninguna alerta.</li></ul></div><div class="brandpanel" style="background:linear-gradient(135deg,#1e1b4b,#e11d48)" aria-hidden="true"><span>🔥 ADBURN</span></div></div>
-    <div class="concl c3"><div class="cc"><div class="ic">02</div><h3>Umbral personalizado</h3><ul class="al"><li>El límite de caída se calcula según la volatilidad real de tus anuncios sanos.</li><li>Se recalcula en cada carga de datos.</li></ul></div><div class="cc"><div class="ic">03</div><h3>Aisla la fatiga del ruido</h3><ul class="al"><li>Detecta si la caída es por fatiga o por la cuenta entera.</li><li>Diferencia subidas de presupuesto o fallos en la web.</li></ul></div><div class="cc"><div class="ic">04</div><h3>Privacidad y rapidez</h3><ul class="al"><li>Todo se ejecuta en el navegador. Los datos no se envían a ningún servidor.</li><li>Listo en segundos con tu exportación de Meta Ads.</li></ul></div></div>
+    <span class="kicker">Cómo funciona</span>
+    <h2>Del export de Meta a una acción por anuncio</h2>
+    <div class="find"><div class="txt"><span class="num">01</span><h3>Test estadístico, no corazonadas</h3><ul><li>Compara los últimos días de cada anuncio con su referencia de <b>14 días</b> mediante un test z sobre los clics.</li><li>Solo da la alarma tras <b>tres días seguidos</b> de caída y con un mínimo de 50 clics por semana.</li><li>El <b>hook rate</b> (reproducciones de 3 s entre impresiones) dispara la alarma igual que el CTR en los anuncios de vídeo.</li></ul></div><div class="brandpanel" style="background:linear-gradient(135deg,#17130f 0%,#7c1d0e 45%,#f97316 100%)" aria-hidden="true"><span>AdBurn</span></div></div>
+    <div class="concl c3"><div class="cc"><div class="ic">02</div><h3>Listón propio de cada cuenta</h3><ul class="al"><li>El umbral de caída es el doble de la variación normal de la cuenta, acotado entre el 15 % y el 30 %.</li><li>Se recalcula con cada archivo: el usuario no tiene que configurar nada.</li></ul></div><div class="cc"><div class="ic">03</div><h3>Separa la fatiga del ruido</h3><ul class="al"><li>Avisa cuando la caída coincide con una subida de presupuesto o afecta a toda la cuenta.</li><li>Marca los problemas de conjunto de anuncios. El CPA se lee sin los dos últimos días, que aún no tienen todas las conversiones.</li></ul></div><div class="cc"><div class="ic">04</div><h3>Nota de 0 a 10 y qué falla</h3><ul class="al"><li>Cada anuncio recibe una nota y una nota por fase del embudo: atención, retención, clic, conversión y coste.</li><li>«Qué falla» señala la primera fase que suspende, comparada con su conjunto, su campaña y la cuenta.</li></ul></div></div>
+    <div class="concl c3" style="margin-top:16px"><div class="cc"><div class="ic">05</div><h3>Triaje por colores</h3><ul class="al"><li>Rojo: quemado o muy por debajo de su campaña. Naranja: se está apagando. Amarillo: cae por otra causa.</li><li>Verde: sano. Azul: todavía sin datos suficientes.</li></ul></div><div class="cc"><div class="ic">06</div><h3>Lee cualquier export</h3><ul class="al"><li>CSV o Excel, con las columnas de Ads Manager en español, inglés, portugués, francés, italiano o alemán.</li><li>Interpreta formatos de número y fecha de cada idioma.</li></ul></div><div class="cc"><div class="ic">07</div><h3>Privacidad por diseño</h3><ul class="al"><li>El análisis se ejecuta en el navegador: el archivo no se sube a ningún servidor.</li><li>Sin inicio de sesión ni conexión a la cuenta publicitaria.</li></ul></div></div>
   </div>
 </section>
 
 <section class="s" id="conclusiones">
   <div class="wrap">
     <span class="kicker">Resultados</span>
-    <h2>Resultados del backtest</h2>
-    <div class="concl res"><div class="cc"><div class="ic">🔥</div><h3>Detección fiable</h3><p>El 97% de las alertas fueron correctas, capturando el 96% de los anuncios quemados.</p></div><div class="cc"><div class="ic">🛡️</div><h3>Bajas falsas alarmas</h3><p>Solo un 2% de falsos positivos en anuncios que realmente estaban sanos.</p></div><div class="cc"><div class="ic">🎯</div><h3>Acciones claras</h3><p>Cada anuncio recibe un color y una acción: Escalar, Vigilar, Reemplazar o Pausar.</p></div><div class="cc"><div class="ic">🔒</div><h3>Privacidad por diseño</h3><p>Sin servidores, sin bases de datos. Tu exportación de Meta se procesa en tu navegador.</p></div></div>
+    <h2>Cómo lo he validado</h2>
+    <div class="concl res"><div class="cc"><div class="ic">01</div><h3>Backtest con 20 cuentas</h3><p>Sobre cuentas sintéticas con la fatiga conocida de antemano: el 97 % de las alertas fueron correctas y se detectó el 98 % de los anuncios quemados.</p></div><div class="cc"><div class="ic">02</div><h3>Pocas falsas alarmas</h3><p>Solo el 2 % de los anuncios sanos recibió una alerta, que es el error que más caro sale porque lleva a pausar lo que funciona.</p></div><div class="cc"><div class="ic">03</div><h3>Mismo motor en dos lenguajes</h3><p>El motor web en JavaScript da los mismos resultados que la versión de referencia en Python, comprobado con 29 tests en Python y 22 en la web.</p></div><div class="cc"><div class="ic">04</div><h3>Lo que falta por validar</h3><p>Las cifras vienen de datos sintéticos. El siguiente paso es contrastarlas con exports reales y verificar las cabeceras en portugués, francés, italiano y alemán.</p></div></div>
 
     <h3 style="font-size:20px;margin-top:44px">Stack y métricas</h3>
-    <div class="pills"><span class="pill">Meta Ads API</span><span class="pill">Test de significación</span><span class="pill">Análisis de fatiga</span><span class="pill">Privacidad local</span><span class="pill">CTR</span><span class="pill">ROAS</span><span class="pill">CPA</span><span class="pill">React / JS</span></div>
+    <div class="pills"><span class="pill">Test z</span><span class="pill">Backtest</span><span class="pill">Datos sintéticos</span><span class="pill">CTR</span><span class="pill">Hook rate</span><span class="pill">Hold rate</span><span class="pill">CPA</span><span class="pill">CPM · frecuencia</span><span class="pill">JavaScript</span><span class="pill">Python · pytest</span></div>
 
     <div class="next">
       <h2>¿Quieres verlo en acción?</h2>
-      <p>Pruébalo con la cuenta demo o sube tu propio archivo CSV. No requiere registro y tus datos no salen de tu navegador.</p>
+      <p>Pruébalo con la cuenta de demostración o sube tu propio export de Meta Ads. No hace falta registrarse y el archivo no sale de tu navegador.</p>
       <div class="cta">
         <a class="btn primary" href="https://adburn.netlify.app/" target="_blank" rel="noopener">Probar AdBurn ↗</a>
         <a class="btn" href="../../#proyectos">← Volver a proyectos</a>
