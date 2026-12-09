@@ -269,6 +269,7 @@ details.more[open] summary::after{transform:rotate(180deg)}
 .pgrid2 .pc.feat .media{aspect-ratio:16/9;min-height:0}
 .pgrid2 .pc.feat h3{font-size:21px}
 .pmore{text-align:center;margin-top:22px}
+.pc .media img[src$=".svg"]{padding:10% 12%;box-sizing:border-box;object-fit:contain}
 .pmore button[hidden]{display:none}
 #brands{margin-top:22px}
 @media (max-width:860px){.pgrid2{grid-template-columns:1fr}.pgrid2 .pc,.pc.feat{grid-template-columns:1fr}.pgrid2 .pc .media,.pc.feat .media{aspect-ratio:16/9}}
@@ -523,7 +524,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     
     <div class="pills"><span class="pill">Web scraping</span><span class="pill">EDA</span><span class="pill">Random Forest</span><span class="pill">CatBoost</span><span class="pill">Streamlit</span></div>
     <div class="links"><a class="btn primary" href="proyectos/coches/" >Ver case study →</a><a class="btn " href="https://chollo-o-timo-coches.streamlit.app" target="_blank" rel="noopener">Probar la calculadora ↗</a><a class="btn " href="https://github.com/juancortesp/chollo-o-timo" target="_blank" rel="noopener">Código en GitHub ↗</a></div>
-  </div></article><article class="pc "><a class="media" href="proyectos/adburn/" style="background:linear-gradient(135deg,#17130f 0%,#7c1d0e 45%,#f97316 100%)"><span class="wordmark">AdBurn</span></a><div class="pb">
+  </div></article><article class="pc "><a class="media" href="proyectos/adburn/" style="background:#0C0C11"><img src="assets/adburn-logo.svg" alt="Logo de AdBurn" loading="lazy"></a><div class="pb">
     <div class="tagrow"><span class="badge ok">Análisis de datos</span><span class="badge">Herramienta web · Beta</span></div>
     <h3>AdBurn: detector de fatiga creativa para anuncios de Meta</h3><p class="sum">Subes el export de Meta Ads (CSV o Excel) y AdBurn detecta con un test estadístico qué anuncios se están quemando, les pone una nota de 0 a 10 y dice qué hacer con cada uno. Todo se procesa en el navegador.</p>
     <div class="mets"><div class="met"><div class="n ">97 %</div><div class="l">alertas correctas (backtest sintético)</div></div><div class="met"><div class="n ">98 %</div><div class="l">anuncios quemados detectados</div></div><div class="met"><div class="n ">2 %</div><div class="l">falsas alarmas</div></div></div>
@@ -735,7 +736,7 @@ const PROJECTS = [
    tags:['Web scraping','EDA','Random Forest','CatBoost','Streamlit'],
    links:[{t:'Ver case study →',u:'proyectos/coches/',primary:true},{t:'Probar la calculadora ↗',u:'https://chollo-o-timo-coches.streamlit.app',ext:true},{t:'Código en GitHub ↗',u:'https://github.com/juancortesp/chollo-o-timo',ext:true}]},
   {cat:'Análisis de datos', badge:'Herramienta web · Beta',
-   media:{word:'AdBurn', bg:'linear-gradient(135deg,#17130f 0%,#7c1d0e 45%,#f97316 100%)'},
+   media:{img:'assets/adburn-logo.svg', bg:'#0C0C11', alt:'Logo de AdBurn'},
    t:'AdBurn: detector de fatiga creativa para anuncios de Meta',
    sum:'Subes el export de Meta Ads (CSV o Excel) y AdBurn detecta con un test estadístico qué anuncios se están quemando, les pone una nota de 0 a 10 y dice qué hacer con cada uno. Todo se procesa en el navegador.',
    mets:[{n:'97 %',l:'alertas correctas (backtest sintético)'},{n:'98 %',l:'anuncios quemados detectados'},{n:'2 %',l:'falsas alarmas'}],
