@@ -1,6 +1,6 @@
-# Juan Cortés Paredes · Data Analyst
+# Juan Cortés Paredes · Marketing Data Analyst
 
-> Data Analyst based in Valladolid, Spain. 4+ years analysing business data (KPIs, reporting, dashboards, A/B testing) and a Data Analytics bootcamp (NEOLAND, 2026). Works with SQL, Python, Power BI and machine learning. Available immediately for remote roles or hybrid roles in Madrid. Spanish (native) and English (C1).
+> Marketing Data Analyst (analista de datos) based in Valladolid, Spain. 4+ years in performance marketing analysing business data (KPIs, reporting, dashboards, A/B testing) and a Data Analytics bootcamp (NEOLAND, 2026). Works with SQL, Python, Power BI, GA4, GTM, Looker Studio and machine learning. Available immediately for remote roles or hybrid roles in Madrid. Spanish (native) and English (C1).
 
 This site is Juan's portfolio, in Spanish (default) and English.
 
